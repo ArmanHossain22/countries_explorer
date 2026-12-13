@@ -1,0 +1,158 @@
+# Codemagic CI/CD for Countries Explorer.
+#
+# Three workflows:
+#   android-ci:      every push / PR -> analyze, tests, integration tests on
+#                    an Android emulator, debug APK. (CI)
+#   ios-ci:          every push / PR to main -> integration tests on an iOS
+#                    simulator, unsigned iOS build. (CI)
+#   android-release: when you push a tag like v1.0.0 -> signed AAB, sent to
+#                    Firebase App Distribution testers. (CD)
+#
+# Codemagic reads this file from the root of your repository.
+# Docs: https://docs.codemagic.io/yaml-quick-start/building-a-flutter-app/
+
+workflows:
+  android-ci:
+    name: Android CI
+    # Linux machines can run the Android emulator. Apple Silicon Macs
+    # can't (no nested virtualization), so we don't use mac_mini_m2 here.
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+    triggering:
+      events:
+        - push
+        - pull_request
+      branch_patterns:
+        - pattern: '*'
+          include: true
+          source: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Get packages
+        script: flutter pub get
+      - name: Analyze
+        script: flutter analyze
+      - name: Unit and widget tests
+        script: |
+          mkdir -p test-results
+          flutter test --machine > test-results/flutter.json
+        # Shows test results in the Codemagic UI.
+        test_report: test-results/flutter.json
+      - name: Start Android emulator
+        script: |
+          flutter emulators --launch emulator &
+          adb wait-for-device
+      - name: Integration tests
+        script: flutter -d emulator-5554 test integration_test/app_test.dart
+      - name: Build debug APK
+        script: flutter build apk --debug
+    artifacts:
+      - build/**/outputs/**/*.apk
+    publishing:
+      email:
+        recipients:
+          - armanhossain1190@gmail.com
+        notify:
+          success: false # email only when a build fails
+          failure: true
+
+  ios-ci:
+    name: iOS CI
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    triggering:
+      events:
+        - push
+        - pull_request
+      branch_patterns:
+        - pattern: 'main'
+          include: true
+          source: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Get packages
+        script: flutter pub get
+      - name: Install pods
+        script: find . -name "Podfile" -execdir pod install \;
+      - name: Integration tests on iOS simulator
+        script: |
+          flutter emulators --launch apple_ios_simulator
+          flutter -d iPhone test integration_test/app_test.dart
+      # --no-codesign: proves the iOS app compiles without needing an
+      # Apple Developer account. Signing comes later for App Store builds.
+      - name: Build iOS (unsigned)
+        script: flutter build ios --release --no-codesign
+    publishing:
+      email:
+        recipients:
+          - armanhossain1190@gmail.com
+        notify:
+          success: false
+          failure: true
+
+  # ---------------------------------------------------------------------
+  # CD: release build. Runs only when you push a version tag:
+  #   git tag v1.0.0 && git push origin v1.0.0
+  # Before it can work you must (see the guide, "Codemagic CD"):
+  #   1. Upload your keystore in Codemagic: Team settings > Code signing
+  #      identities > Android keystores, with reference name
+  #      countries_explorer_keystore.
+  #   2. Make android/app/build.gradle.kts read the keystore from the
+  #      CM_KEYSTORE_* environment variables.
+  #   3. Create an environment variable group named firebase_credentials
+  #      with FIREBASE_SERVICE_ACCOUNT (a Firebase service account JSON).
+  #   4. Replace the Firebase app_id below with your own.
+  # ---------------------------------------------------------------------
+  android-release:
+    name: Android Release
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+      android_signing:
+        - countries_explorer_keystore
+      groups:
+        - firebase_credentials
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'v*'
+          include: true
+    scripts:
+      - name: Get packages
+        script: flutter pub get
+      - name: Tests
+        script: flutter test
+      # BUILD_NUMBER is set by Codemagic and goes up on every build.
+      - name: Build signed AAB (for Google Play)
+        script: flutter build appbundle --release --build-number=$BUILD_NUMBER
+      - name: Build signed APK (for testers)
+        script: flutter build apk --release --build-number=$BUILD_NUMBER
+    artifacts:
+      - build/**/outputs/**/*.aab
+      - build/**/outputs/**/*.apk
+      - build/**/outputs/**/mapping.txt
+    publishing:
+      firebase:
+        firebase_service_account: $FIREBASE_SERVICE_ACCOUNT
+        android:
+          app_id: 1:000000000000:android:0000000000000000 # replace me
+          groups:
+            - testers
+          # APK works without linking Google Play to Firebase.
+          artifact_type: apk
+      email:
+        recipients:
+          - armanhossain1190@gmail.com
+        notify:
+          success: true
+          failure: true
