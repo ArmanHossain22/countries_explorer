@@ -1,6 +1,6 @@
 import 'package:countries_explorer/core/constants/app_keys.dart';
 import 'package:countries_explorer/features/countries/domain/entities/country.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One row in the list. A small reusable widget is easier to read, test
 /// and restyle than a big `itemBuilder` function.

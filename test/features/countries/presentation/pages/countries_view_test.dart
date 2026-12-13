@@ -2,7 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:countries_explorer/core/constants/app_keys.dart';
 import 'package:countries_explorer/features/countries/presentation/bloc/countries_bloc.dart';
 import 'package:countries_explorer/features/countries/presentation/pages/countries_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

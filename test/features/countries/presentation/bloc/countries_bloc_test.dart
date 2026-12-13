@@ -44,7 +44,7 @@ void main() {
       setUp: () {
         when(() => getCountries(forceRefresh: any(named: 'forceRefresh')))
             .thenAnswer(
-          (_) async => Err<List<Country>>(const NetworkFailure('offline')),
+          (_) async => const Err<List<Country>>(NetworkFailure('offline')),
         );
       },
       build: buildBloc,

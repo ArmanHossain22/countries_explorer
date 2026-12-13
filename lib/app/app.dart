@@ -1,5 +1,5 @@
 import 'package:countries_explorer/features/countries/presentation/pages/countries_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The root widget: theme, title and the first screen.
 ///

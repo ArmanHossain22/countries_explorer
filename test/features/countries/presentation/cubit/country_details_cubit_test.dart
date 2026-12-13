@@ -36,7 +36,7 @@ void main() {
     'emits [loading, error] on failure',
     setUp: () {
       when(() => getCountryDetails('XX')).thenAnswer(
-        (_) async => Err<CountryDetails>(const NotFoundFailure('Not found.')),
+        (_) async => const Err<CountryDetails>(NotFoundFailure('Not found.')),
       );
     },
     build: buildCubit,

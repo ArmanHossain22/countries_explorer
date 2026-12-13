@@ -49,7 +49,7 @@ class CountriesRepositoryImpl implements CountriesRepository {
     } on Object {
       // Parsing bugs and anything unexpected. In a real app, also log it
       // to Crashlytics here.
-      return Err(const UnexpectedFailure());
+      return const Err(UnexpectedFailure());
     }
   }
 }

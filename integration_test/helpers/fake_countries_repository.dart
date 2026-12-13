@@ -63,7 +63,7 @@ class FakeCountriesRepository implements CountriesRepository {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     if (failuresBeforeSuccess > 0) {
       failuresBeforeSuccess--;
-      return Err(const NetworkFailure('Fake network error'));
+      return const Err(NetworkFailure('Fake network error'));
     }
     return const Ok(countries);
   }
@@ -73,7 +73,7 @@ class FakeCountriesRepository implements CountriesRepository {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     final details = _details[code];
     if (details == null) {
-      return Err(const NotFoundFailure());
+      return const Err(NotFoundFailure());
     }
     return Ok(details);
   }
