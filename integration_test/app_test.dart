@@ -1,7 +1,7 @@
 import 'package:countries_explorer/app/app.dart';
 import 'package:countries_explorer/core/constants/app_keys.dart';
 import 'package:countries_explorer/core/di/injection_container.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -76,8 +76,7 @@ void main() {
       expect(find.byKey(AppKeys.countryTile('FR')), findsOneWidget);
     });
 
-    testWidgets('shows a message when search matches nothing',
-        (tester) async {
+    testWidgets('shows a message when search matches nothing', (tester) async {
       await startApp(tester);
       await tester.pumpAndSettle();
 

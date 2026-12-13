@@ -4,7 +4,7 @@ import 'package:countries_explorer/features/countries/presentation/bloc/countrie
 import 'package:countries_explorer/features/countries/presentation/pages/country_details_page.dart';
 import 'package:countries_explorer/features/countries/presentation/widgets/country_list_tile.dart';
 import 'package:countries_explorer/features/countries/presentation/widgets/error_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Page = PROVIDES the BLoC. View = SHOWS the state.

@@ -34,7 +34,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version-file: .fvmrc # same Flutter as local (FVM)
           cache: true # caches the Flutter SDK between runs
 
       - name: Install dependencies
@@ -80,7 +80,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version-file: .fvmrc # same Flutter as local (FVM)
           cache: true
 
       - name: Install dependencies
@@ -113,7 +113,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version-file: .fvmrc # same Flutter as local (FVM)
           cache: true
 
       - name: Install dependencies

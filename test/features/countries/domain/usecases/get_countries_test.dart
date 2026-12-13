@@ -41,7 +41,7 @@ void main() {
         () => repository.getCountries(
           forceRefresh: any(named: 'forceRefresh'),
         ),
-      ).thenAnswer((_) async => Err<List<Country>>(const NetworkFailure()));
+      ).thenAnswer((_) async => const Err<List<Country>>(NetworkFailure()));
 
       final result = await GetCountries(repository)();
 

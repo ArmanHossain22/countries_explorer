@@ -3,7 +3,7 @@ import 'package:countries_explorer/core/di/injection_container.dart';
 import 'package:countries_explorer/features/countries/domain/entities/country_details.dart';
 import 'package:countries_explorer/features/countries/presentation/cubit/country_details_cubit.dart';
 import 'package:countries_explorer/features/countries/presentation/widgets/error_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CountryDetailsPage extends StatelessWidget {
@@ -69,8 +69,7 @@ class _DetailsContent extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Center(child: Text(details.name, style: textTheme.headlineMedium)),
-        if (details.nativeName.isNotEmpty &&
-            details.nativeName != details.name)
+        if (details.nativeName.isNotEmpty && details.nativeName != details.name)
           Center(child: Text(details.nativeName, style: textTheme.titleMedium)),
         const SizedBox(height: 24),
         _InfoRow(label: 'Code', value: details.code),

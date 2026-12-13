@@ -19,6 +19,8 @@ dependencies:
   get_it: ^8.0.3
   # Pure Dart GraphQL client (we don't need graphql_flutter's widgets).
   graphql: ^5.2.4
+  # Material widgets (replaces the deprecated package:flutter/material.dart).
+  material_ui: ^1.13.0
 
 dev_dependencies:
   # Helpers for testing BLoCs and Cubits (blocTest, MockBloc).

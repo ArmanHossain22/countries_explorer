@@ -7,8 +7,8 @@ import '../../../../helpers/test_data.dart';
 void main() {
   group('CountryModel', () {
     test('fromJson parses a country and toEntity maps it', () {
-      final json = (TestData.countriesJson['countries'] as List<dynamic>)
-          .first as Map<String, dynamic>;
+      final json = (TestData.countriesJson['countries'] as List<dynamic>).first
+          as Map<String, dynamic>;
 
       final entity = CountryModel.fromJson(json).toEntity();
 

@@ -1,5 +1,5 @@
 import 'package:countries_explorer/core/constants/app_keys.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A reusable error message with a retry button, used by both screens.
 /// In a bigger app this would move to `lib/core/widgets/`.

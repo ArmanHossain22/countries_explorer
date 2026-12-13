@@ -48,8 +48,7 @@ void main() {
     };
 
     cases.forEach((exception, failure) {
-      test('maps ${exception.runtimeType} to ${failure.runtimeType}',
-          () async {
+      test('maps ${exception.runtimeType} to ${failure.runtimeType}', () async {
         when(
           () => remote.getCountries(forceRefresh: any(named: 'forceRefresh')),
         ).thenThrow(exception);
@@ -67,8 +66,7 @@ void main() {
       final model = CountryDetailsModel.fromJson(
         TestData.countryDetailsJson['country'] as Map<String, dynamic>,
       );
-      when(() => remote.getCountryDetails('BD'))
-          .thenAnswer((_) async => model);
+      when(() => remote.getCountryDetails('BD')).thenAnswer((_) async => model);
 
       final result = await repository.getCountryDetails('BD');
 
